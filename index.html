@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>EVO Maintenance</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#171719;--line:#2b2b2f;--text:#f3f3f4;--muted:#a0a0a8;--red:#e3343f;--red2:#9d1d27}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202024 0,#0b0b0c 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+header{padding:26px 18px 18px;max-width:900px;margin:auto} .eyebrow{font-size:11px;letter-spacing:.2em;color:#f05a63;font-weight:800}h1{margin:5px 0 0;font-size:29px;letter-spacing:.04em}h1 span{color:var(--red)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+main{max-width:900px;margin:auto;padding:0 14px 40px}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px}.panel{background:linear-gradient(145deg,#1a1a1d,#141416);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 24px #0003}.car{position:relative;overflow:hidden;min-height:130px}.car:after{content:"EVO";position:absolute;right:-4px;bottom:-30px;font-size:100px;font-weight:900;color:#ffffff06;letter-spacing:-.08em}.car h2{font-size:17px;margin:0 0 8px}.car p{margin:0;color:var(--muted);font-size:12px}.odo{margin-top:20px;font-size:27px;font-weight:800;letter-spacing:.02em}.odo small{font-size:12px;color:var(--muted);font-weight:500}.stats{display:grid;gap:10px}.stat label{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:4px}.section-title{font-size:16px;margin:22px 3px 12px;font-weight:750;display:flex;align-items:center;gap:9px}.section-title:before{content:"";width:4px;height:18px;background:var(--red);border-radius:4px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0e0e10;border:1px solid #333338;border-radius:10px;padding:12px;color:var(--text);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--red)}textarea{min-height:74px;resize:vertical}.btn{border:0;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--red2));color:white;font-weight:750;font-size:14px;padding:13px 16px;cursor:pointer}.btn.full{grid-column:1/-1}.hint{color:var(--muted);font-size:11px;margin-top:9px}.record{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.record:last-child{border-bottom:0}.datebox{flex:0 0 48px;border:1px solid #37373b;border-radius:10px;text-align:center;padding:7px 3px;color:var(--muted);font-size:10px}.datebox b{display:block;color:white;font-size:17px}.recmain{min-width:0;flex:1}.recmain strong{display:block;font-size:14px}.meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}.price{font-weight:750;font-size:14px;white-space:nowrap}.delete{background:none;border:0;color:#85858c;font-size:18px;padding:3px 6px;cursor:pointer}.empty{padding:25px 8px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;color:#65656b;font-size:10px;margin-top:24px}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.odo{margin-top:13px}form{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">GARAGE LOG / PERSONAL</div><h1>EVO <span>MAINTENANCE</span></h1><div class="sub">Lancer Evolution VIII MR · Maintenance & ownership log</div></header>
+<main>
+<section class="hero">
+<div class="panel car"><h2>MITSUBISHI LANCER EVOLUTION VIII MR</h2><p>4WD · 6-speed MT</p><div class="odo"><span id="odoText">133,400</span> <small>km</small></div><p>現在の走行距離</p></div>
+<div class="panel stats"><div class="stat"><label>整備記録</label><strong id="count">0 <small>件</small></strong></div><div class="stat"><label>整備費用累計</label><strong id="total">¥0</strong></div></div>
+</section>
+<div class="section-title">現在の走行距離</div>
+<section class="panel"><div class="field"><label for="currentOdo">走行距離 (km)</label><input id="currentOdo" type="number" min="0" step="1" value="133400"></div><div class="hint">距離を更新すると、このブラウザに保存されます。</div></section>
+<div class="section-title">整備を記録する</div>
+<section class="panel">
+<form id="recordForm">
+<div class="field"><label for="date">整備日</label><input id="date" type="date" required></div>
+<div class="field"><label for="km">整備時の距離 (km)</label><input id="km" type="number" min="0" step="1" placeholder="例：133500" required></div>
+<div class="field"><label for="kind">整備項目</label><select id="kind" required><option value="エンジンオイル交換">エンジンオイル交換</option><option value="オイルフィルター交換">オイルフィルター交換</option><option value="ミッションオイル交換">ミッションオイル交換</option><option value="AYCオイル交換">AYCオイル交換</option><option value="リアデフオイル交換">リアデフオイル交換</option><option value="冷却水交換">冷却水交換</option><option value="車検">車検</option><option value="タイヤ交換">タイヤ交換</option><option value="その他">その他</option></select></div>
+<div class="field"><label for="cost">費用 (円)</label><input id="cost" type="number" min="0" step="1" placeholder="0"></div>
+<div class="field full"><label for="notes">メモ・ショップ・作業内容</label><textarea id="notes" placeholder="使用したオイル、部品、ショップ名など"></textarea></div>
+<button class="btn full" type="submit">＋ 整備記録を保存</button>
+</form><div class="hint">入力した記録はこの端末のブラウザ内に保存されます。</div>
+</section>
+<div class="section-title">整備履歴</div>
+<section class="panel"><div id="history"><div class="empty">まだ整備記録がありません。最初の整備を記録してみよう。</div></div></section>
+<div class="footer">EVO MAINTENANCE · 初期版 0.1 · データはこのブラウザ内に保存</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STORE="evo-maintenance-v1";
+let data={odo:133400,records:[]};
+try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&Array.isArray(saved.records))data=saved}catch(e){}
+const yen=n=>"¥"+Number(n||0).toLocaleString("ja-JP");
+function save(){localStorage.setItem(STORE,JSON.stringify(data));render()}
+function render(){
+ $("currentOdo").value=data.odo;$("odoText").textContent=Number(data.odo||0).toLocaleString("ja-JP");
+ $("count").innerHTML=data.records.length+' <small>件</small>';
+ $("total").textContent=yen(data.records.reduce((s,r)=>s+Number(r.cost||0),0));
+ const host=$("history");if(!data.records.length){host.innerHTML='<div class="empty">まだ整備記録がありません。最初の整備を記録してみよう。</div>';return}
+ host.innerHTML="";
+ [...data.records].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.id-a.id).forEach(r=>{
+ const d=(r.date||"").split("-");const el=document.createElement("div");el.className="record";
+ const date=document.createElement("div");date.className="datebox";date.innerHTML='<b>'+((d[2]||"--"))+'</b>'+((d[1]||"--"))+'月';
+ const main=document.createElement("div");main.className="recmain";const title=document.createElement("strong");title.textContent=r.kind;
+ const meta=document.createElement("div");meta.className="meta";meta.textContent=(r.date||"日付未設定")+" · "+Number(r.km||0).toLocaleString("ja-JP")+" km"+(r.notes?"\n"+r.notes:"");
+ main.append(title,meta);const price=document.createElement("div");price.className="price";price.textContent=yen(r.cost);
+ const del=document.createElement("button");del.className="delete";del.type="button";del.title="この記録を削除";del.textContent="×";del.onclick=()=>{if(confirm("この整備記録を削除しますか？")){data.records=data.records.filter(x=>x.id!==r.id);save()}};
+ el.append(date,main,price,del);host.append(el)
+ })
+}
+$("currentOdo").addEventListener("change",e=>{const n=Number(e.target.value);if(Number.isFinite(n)&&n>=0){data.odo=Math.floor(n);save()}});
+$("date").value=new Date().toLocaleDateString("sv-SE");
+$("km").value=data.odo;
+$("recordForm").addEventListener("submit",e=>{e.preventDefault();const record={id:Date.now(),date:$("date").value,km:Number($("km").value),kind:$("kind").value,cost:Number($("cost").value||0),notes:$("notes").value.trim()};if(!record.date||!Number.isFinite(record.km)||record.km<0)return;data.records.push(record);data.odo=Math.max(data.odo,record.km);$("cost").value="";$("notes").value="";$("km").value=data.odo;save()});
+render();
+</script>
+</body>
+</html>
